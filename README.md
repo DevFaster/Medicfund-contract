@@ -1,25 +1,78 @@
-# Medicarcontract
+# MedicFund Soroban Registry
 
-Soroban registry contract for opaque MedicFund payment references and receipt attestations. It stores only payment metadata and wallet addresses; it must never store patient identities, diagnoses, or medical documents.
+This repository contains the standalone Rust/Soroban contract for registering MedicFund provider payment requests and recording verifier-attested receipts. The contract stores public payment metadata and wallet addresses. It does not custody, transfer, or independently verify funds.
 
-## Security model
+> **Status: Testnet prototype.** The current contract is deployed to Stellar Testnet for development and review. It has not received an independent security audit and is not ready for production funds or sensitive data.
 
-The contract is a registry and receipt record, not an escrow contract. The payer's transfer settles directly on Stellar. A backend verifier must first confirm the transaction on Horizon; an authorized registry admin then records a receipt. The on-chain receipt is an admin attestation, not independent proof that the transfer happened. A production design should make this trust boundary explicit or redesign the contract to verify/execute the payment atomically.
+## Contract behavior
 
-## Build and test
+| Entry point | Authorization | Behavior |
+| --- | --- | --- |
+| `initialize(admin)` | Admin address | Set the registry administrator once. |
+| `authorize_provider(provider)` | Configured admin | Add a provider wallet to the allowlist. |
+| `create_request(provider, reference, asset, amount, due_ledger)` | Provider wallet | Store a public request if the provider is allowlisted. |
+| `record_receipt(admin, reference, payer)` | Configured admin and payer | Mark an existing, unexpired request as paid and store a receipt. |
+| `get_request(reference)` | None | Read a request record. |
+| `get_receipt(reference)` | None | Read a receipt record. |
 
-Install Rust and the `wasm32v1-none` target. Build locally with:
+`record_receipt` does not inspect Horizon or prove that a payment happened. The backend currently verifies classic Stellar payments through Horizon, while the application only reads the deployed registry. The app does not yet submit request creation or receipt transactions to this contract. Its on-chain read integration is not a full write integration.
+
+## Security and privacy model
+
+- All contract state is public. Do not store patient identities, diagnoses, medical records, or private billing details.
+- Funds move directly between Stellar accounts; the contract is not escrow.
+- Only allowlisted providers can create requests.
+- Recording a receipt requires both the registry admin and payer authorization.
+- An admin-recorded receipt is an attestation and depends on the verifier's correctness.
+- The app/backend integration is still being developed; do not rely on this deployment for real payments.
+
+## Requirements
+
+- Rust toolchain.
+- Stellar CLI and Soroban-compatible target `wasm32v1-none` for local builds.
+- For Windows developers without the MSVC C++ linker, use the repository's Linux GitHub Actions workflow to build the Wasm artifact or build in WSL with the required Rust target.
+
+## Build
+
+From this repository root:
 
 ```sh
 cargo build --target wasm32v1-none --release -p medicfund-registry
 ```
 
-The GitHub Actions workflow also builds the Wasm on Linux and publishes it to the `contract-artifact` branch.
+The GitHub Actions workflow in `.github/workflows/build-contract.yml` builds the Wasm artifact on Linux and publishes the artifact to the `contract-artifact` branch. This is a build workflow; deployment still requires an authorized wallet and a deliberate network selection.
 
-## Deploy
+## Current Testnet deployment
 
-The current test deployment and its transaction links are recorded in [Testnet deployment](docs/testnet-deployment.md). This contract is not production ready. Never add a deployer secret key to the repository or web app.
+| Item | Value |
+| --- | --- |
+| Network | Stellar Testnet |
+| Contract ID | `CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF` |
+| Wasm hash | `17a09ab91271391761335ee4dbcf0bc28fee8fbea446da48fdb957f2f538c12f` |
+
+See [deployment record and transaction links](docs/testnet-deployment.md) for deployment and initialization transactions.
+
+## Repository structure
+
+```text
+contracts/medicfund-registry/   Contract source and crate manifest
+.github/workflows/             Linux Wasm build workflow
+docs/                          Implementation and deployment records
+Cargo.toml                     This repository's Rust workspace manifest
+Cargo.lock                     Reproducible Rust dependency lockfile
+```
+
+This repository owns its Rust workspace and dependencies. It does not rely on either JavaScript repository's `package.json`.
+
+## Project documents
+
+- [Contract implementation plan](docs/implementation-plan.md)
+- [Testnet deployment record](docs/testnet-deployment.md)
+- [Security reporting](SECURITY.md)
+- [Frontend](https://github.com/DevFaster/Medicarefronted)
+- [Backend API](https://github.com/DevFaster/Medicarebackend)
+- [Contribution guide](CONTRIBUTING.md)
 
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).

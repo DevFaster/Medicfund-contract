@@ -15,7 +15,8 @@ The registry contract was built on a GitHub-hosted Linux runner, deployed to Ste
 
 - This is a Testnet deployment for development and review, not a production deployment.
 - The contract records public payment metadata; it does not hold or transfer funds.
-- The frontend and backend do not currently invoke this registry. The backend verifies payments separately through Horizon and keeps requests in memory.
+- The backend now performs read-only `get_request` and `get_receipt` simulations against this registry, and the frontend displays whether a payment request exists in the registry. Configure `MEDICFUND_REGISTRY_CONTRACT_ID`, `STELLAR_SOROBAN_RPC_URL`, and a funded public `STELLAR_REGISTRY_SOURCE_ADDRESS` in the backend environment.
+- Request creation and receipt recording are not yet submitted to the registry. The current request API remains in-memory, and payment verification remains Horizon-based.
 - `record_receipt` requires authorization from both the configured admin and the payer. A backend-only transaction cannot satisfy the payer authorization, so the current receipt flow needs a deliberate redesign before app integration.
 - The contract does not verify a Stellar payment itself. Any receipt is an admin attestation, not independent proof of settlement.
 - Never store medical identities, diagnoses, documents, or deployer secrets on chain or in the repository.
