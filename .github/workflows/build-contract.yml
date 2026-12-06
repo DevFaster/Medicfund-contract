@@ -1,0 +1,33 @@
+name: Build Soroban contract
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contracts/medicfund-registry/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/build-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Rust Wasm target
+        run: rustup target add wasm32v1-none
+
+      - name: Build contract
+        run: cargo build --target wasm32v1-none --release -p medicfund-registry
+
+      - name: Save Wasm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: medicfund-registry-wasm
+          path: target/wasm32v1-none/release/medicfund_registry.wasm
+          if-no-files-found: error
