@@ -69,8 +69,8 @@ This repository owns its Rust workspace and dependencies. It does not rely on ei
 - [Contract implementation plan](docs/implementation-plan.md)
 - [Testnet deployment record](docs/testnet-deployment.md)
 - [Security reporting](SECURITY.md)
-- [Frontend](https://github.com/DevFaster/Medicarefronted)
-- [Backend API](https://github.com/DevFaster/Medicarebackend)
+- [Frontend](https://github.com/DevFaster/Medicfund-frontend)
+- [Backend API](https://github.com/DevFaster/Medicfund-backend)
 - [Contribution guide](CONTRIBUTING.md)
 
 ## License
