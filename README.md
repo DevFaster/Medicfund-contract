@@ -49,10 +49,12 @@ The GitHub Actions workflow in `.github/workflows/build-contract.yml` builds the
 | Item | Value |
 | --- | --- |
 | Network | Stellar Testnet |
-| Contract ID | `CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF` |
+| Contract ID | [`CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF`](https://stellar.expert/explorer/testnet/contract/CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF) |
 | Wasm hash | `17a09ab91271391761335ee4dbcf0bc28fee8fbea446da48fdb957f2f538c12f` |
 
 See [deployment record and transaction links](docs/testnet-deployment.md) for deployment and initialization transactions.
+
+The deployed application uses the [MedicFund web app](https://medicfund.vercel.app) and [backend API](https://medicfund-backend.onrender.com). Both are Testnet prototype services; the backend currently reads this registry but does not write to it.
 
 ## Repository structure
 

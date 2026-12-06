@@ -5,11 +5,17 @@ The registry contract was built on a GitHub-hosted Linux runner, deployed to Ste
 | Item | Value |
 | --- | --- |
 | Network | Stellar Testnet |
-| Contract ID | `CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF` |
+| Contract ID | [`CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF`](https://stellar.expert/explorer/testnet/contract/CCJFO5SBPLF56YKFDWWVWCQVW4TP5TV7KBTCEEDJ3CBTTOWSZVTTSZGF) |
 | Wasm hash | `17a09ab91271391761335ee4dbcf0bc28fee8fbea446da48fdb957f2f538c12f` |
 | Wasm upload transaction | [8ce065def2c7b6886fae3d07d8a0ba5de01f2e2fe3360ad4d30d6e7cdd3d520b](https://stellar.expert/explorer/testnet/tx/8ce065def2c7b6886fae3d07d8a0ba5de01f2e2fe3360ad4d30d6e7cdd3d520b) |
 | Contract deployment transaction | [88dbbd8f822bbc794c1c0c7241f582b248948742db7e382d7c18ea10989d50b2](https://stellar.expert/explorer/testnet/tx/88dbbd8f822bbc794c1c0c7241f582b248948742db7e382d7c18ea10989d50b2) |
 | Initialization transaction | [45815999c9d3b22c2f35aa9255347e1f02fb0fa5807f9d82f882f4dec8c515ed](https://stellar.expert/explorer/testnet/tx/45815999c9d3b22c2f35aa9255347e1f02fb0fa5807f9d82f882f4dec8c515ed) |
+
+## Application endpoints
+
+- **Web app:** [https://medicfund.vercel.app](https://medicfund.vercel.app)
+- **Backend API:** [https://medicfund-backend.onrender.com](https://medicfund-backend.onrender.com)
+- **Backend health:** [https://medicfund-backend.onrender.com/health](https://medicfund-backend.onrender.com/health)
 
 ## Scope and limitations
 
