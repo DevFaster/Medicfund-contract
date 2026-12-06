@@ -8,15 +8,17 @@ The contract is a registry and receipt record, not an escrow contract. The payer
 
 ## Build and test
 
-Install Rust, the `wasm32v1-none` target, and Stellar CLI/Soroban tooling. Then run:
+Install Rust and the `wasm32v1-none` target. Build locally with:
 
 ```sh
 cargo build --target wasm32v1-none --release -p medicfund-registry
 ```
 
+The GitHub Actions workflow also builds the Wasm on Linux and publishes it to the `contract-artifact` branch.
+
 ## Deploy
 
-Deployment instructions will be added after test coverage and security review. Never add a deployer secret key to the repository or web app. Start on Stellar Testnet only.
+The current test deployment and its transaction links are recorded in [Testnet deployment](docs/testnet-deployment.md). This contract is not production ready. Never add a deployer secret key to the repository or web app.
 
 ## License
 
