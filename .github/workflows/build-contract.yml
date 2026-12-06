@@ -10,7 +10,7 @@ on:
       - ".github/workflows/build-contract.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -31,3 +31,21 @@ jobs:
           name: medicfund-registry-wasm
           path: target/wasm32v1-none/release/medicfund_registry.wasm
           if-no-files-found: error
+
+      - name: Publish Wasm on the contract-artifact branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          publish_dir="$RUNNER_TEMP/medicfund-contract-artifact"
+          mkdir -p "$publish_dir"
+          cp target/wasm32v1-none/release/medicfund_registry.wasm "$publish_dir/"
+          cd "$publish_dir"
+          git init -b contract-artifact
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medicfund_registry.wasm
+          git commit -m "Publish Soroban contract build"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth_header" push --force origin HEAD:contract-artifact
