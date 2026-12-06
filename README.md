@@ -40,6 +40,8 @@ From this repository root:
 cargo build --target wasm32v1-none --release -p medicfund-registry
 ```
 
+The source repository does not yet include automated contract unit tests. Review authorization, expiry, duplicate-reference, and receipt behavior carefully before relying on this deployment.
+
 The GitHub Actions workflow in `.github/workflows/build-contract.yml` builds the Wasm artifact on Linux and publishes the artifact to the `contract-artifact` branch. This is a build workflow; deployment still requires an authorized wallet and a deliberate network selection.
 
 ## Current Testnet deployment
