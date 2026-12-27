@@ -6,11 +6,11 @@ Thanks for helping improve the MedicFund Soroban registry. Contract changes can 
 
 1. Install Rust and the Stellar CLI.
 2. Add the `wasm32v1-none` Rust target.
-3. From the repository root, build with `cargo build --target wasm32v1-none --release -p medicfund-registry`.
+3. From the repository root, run `cargo fmt --all -- --check` and `cargo test --workspace`, then build with `cargo build --target wasm32v1-none --release -p medicfund-registry`.
 
 ## Before opening a pull request
 
-- Run `cargo fmt --all -- --check` and the contract build; report results and toolchain versions.
+- Run `cargo fmt --all -- --check`, `cargo test --workspace`, and the contract build; report results and toolchain versions.
 - Document changes to authorization, state transitions, storage keys, expiration, asset representation, and deployment implications.
 - Include or update contract tests for behavior changes as test coverage is added.
 - Never deploy to Mainnet as part of a pull request.
