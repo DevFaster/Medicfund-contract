@@ -40,7 +40,9 @@ From this repository root:
 cargo build --target wasm32v1-none --release -p medicfund-registry
 ```
 
-The source repository does not yet include automated contract unit tests. Review authorization, expiry, duplicate-reference, and receipt behavior carefully before relying on this deployment.
+The crate includes Soroban tests for the authorized request-to-receipt lifecycle, unlisted providers, duplicate references, invalid request fields, expired requests, and repeated receipts. GitHub Actions runs formatting and the contract test suite on relevant pushes and pull requests. These tests do not replace a security review or a storage-lifecycle review.
+
+Run the same checks locally with `cargo fmt --all -- --check` and `cargo test --workspace`. On Windows these commands need the MSVC C++ linker from Visual Studio Build Tools; the Linux workflow provides a ready CI environment if the linker is unavailable.
 
 The GitHub Actions workflow in `.github/workflows/build-contract.yml` builds the Wasm artifact on Linux and publishes the artifact to the `contract-artifact` branch. This is a build workflow; deployment still requires an authorized wallet and a deliberate network selection.
 
@@ -71,6 +73,9 @@ This repository owns its Rust workspace and dependencies. It does not rely on ei
 ## Project documents
 
 - [Contract implementation plan](docs/implementation-plan.md)
+- [Contract API reference](docs/contract-api.md)
+- [Contract test strategy](docs/test-strategy.md)
+- [Proposed contributor issue backlog](docs/contributor-issue-backlog.md)
 - [Testnet deployment record](docs/testnet-deployment.md)
 - [Security reporting](SECURITY.md)
 - [Frontend](https://github.com/DevFaster/Medicfund-frontend)
